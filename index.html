@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Server Shop | 官方商城</title>
+    <link rel="stylesheet" href="mystyle.css">
+    <link rel="icon" href="pictrue/icon.jpeg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap');
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⬛ MC SERVER SHOP ⬛</h1>
+            <p class="subtitle">🎮 官方伺服器商城 | 安全交易 | 即時開通 🎮</p>
+        </header>
+        
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">全部商品</button>
+            <button class="tab-btn" data-category="vip">VIP 會籍</button>
+            <button class="tab-btn" data-category="key">抽獎鑰匙</button>
+            <button class="tab-btn" data-category="resource">資源包</button>
+            <button class="tab-btn" data-category="feature">特殊功能</button>
+        </div>
+        
+        <div class="products-grid" id="productsGrid">
+            <!-- VIP 商品 -->
+            <div class="product-card vip" data-category="vip">
+                <div class="badge">熱門</div>
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置 VIP 月卡的商品圖片 -->
+                    <img src="pictrue/VIP.png" alt="👑">
+                </div>
+                <div class="product-name">VIP 月卡</div>
+                <div class="product-desc">解鎖專屬聊天標籤、進服優先權、基礎指令權限</div>
+                <div class="product-price">NT$ 150 / 月</div>
+                <button class="buy-btn" onclick="openModal('VIP 月卡', 150)">立即購買</button>
+            </div>
+            
+            <div class="product-card vip" data-category="vip">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置 VIP+ 月卡的商品圖片 -->
+                    <img src="pictrue/VIP+.png" alt="💎">
+                </div>
+                <div class="product-name">VIP+ 月卡</div>
+                <div class="product-desc">包含 VIP 所有權限，額外開放飛行、更多傳送點</div>
+                <div class="product-price">NT$ 300 / 月</div>
+                <button class="buy-btn" onclick="openModal('VIP+ 月卡', 300)">立即購買</button>
+            </div>
+            
+            <div class="product-card vip" data-category="vip">
+                <div class="badge">最超值</div>
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置永久 VIP 的商品圖片 -->
+                    <img src="pictrue/VIP.png" alt="⭐">
+                </div>
+                <div class="product-name">永久 VIP</div>
+                <div class="product-desc">一次購買永久使用，含未來小型權限更新</div>
+                <div class="product-price">NT$ 1,200</div>
+                <button class="buy-btn" onclick="openModal('永久 VIP', 1200)">立即購買</button>
+            </div>
+            
+            <!-- 抽獎鑰匙 -->
+            <div class="product-card key" data-category="key">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置創世神鑰匙的商品圖片 -->
+                    <img src="pictrue/keygod.png" alt="🔑">
+                </div>
+                <div class="product-name">創世神鑰匙</div>
+                <div class="product-desc">可抽取稀有道具、強化裝備或裝飾物品</div>
+                <div class="product-price">NT$ 50 / 次</div>
+                <button class="buy-btn" onclick="openModal('創世神鑰匙', 50)">立即購買</button>
+            </div>
+            
+            <div class="product-card key" data-category="key">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置史詩鑰匙的商品圖片 -->
+                    <img src="pictrue/epickey.png" alt="🗝️">
+                </div>
+                <div class="product-name">史詩鑰匙</div>
+                <div class="product-desc">高機率獲得稀有或限定道具</div>
+                <div class="product-price">NT$ 150 / 次</div>
+                <button class="buy-btn" onclick="openModal('史詩鑰匙', 150)">立即購買</button>
+            </div>
+            
+            <!-- 資源包 -->
+            <div class="product-card resource" data-category="resource">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置新手補給包的商品圖片 -->
+                    <img src="pictrue/kit2.png" alt="📦">
+                </div>
+                <div class="product-name">新手補給包</div>
+                <div class="product-desc">鑽石工具組、食物、基礎防具，快速起步</div>
+                <div class="product-price">NT$ 80</div>
+                <button class="buy-btn" onclick="openModal('新手補給包', 80)">立即購買</button>
+            </div>
+            
+            <div class="product-card resource" data-category="resource">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置生存資源包的商品圖片 -->
+                    <img src="pictrue/kit.png" alt="⛏️">
+                </div>
+                <div class="product-name">生存資源包</div>
+                <div class="product-desc">大量木材、礦物與建材，適合建築玩家</div>
+                <div class="product-price">NT$ 120</div>
+                <button class="buy-btn" onclick="openModal('生存資源包', 120)">立即購買</button>
+            </div>
+            
+            <div class="product-card resource" data-category="resource">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置建築師套組的商品圖片 -->
+                    <img src="pictrue/kit.png" alt="🏗️">
+                </div>
+                <div class="product-name">建築師套組</div>
+                <div class="product-desc">包含裝飾方塊、燈光、特殊建材</div>
+                <div class="product-price">NT$ 100</div>
+                <button class="buy-btn" onclick="openModal('建築師套組', 100)">立即購買</button>
+            </div>
+            
+            <!-- 特殊功能 -->
+            <div class="product-card feature" data-category="feature">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置稱號自訂權限的商品圖片 -->
+                    <img src="pictrue/nick.png" alt="🎨">
+                </div>
+                <div class="product-name">稱號自訂權限</div>
+                <div class="product-desc">可自訂聊天稱號顏色與文字（需審核）</div>
+                <div class="product-price">NT$ 60</div>
+                <button class="buy-btn" onclick="openModal('稱號自訂權限', 60)">立即購買</button>
+            </div>
+            
+            <div class="product-card feature" data-category="feature">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置傳送點擴充的商品圖片 -->
+                    <img src="pictrue/home.png" alt="🚀">
+                </div>
+                <div class="product-name">傳送點擴充</div>
+                <div class="product-desc">額外增加 /home 使用次數</div>
+                <div class="product-price">NT$ 50</div>
+                <button class="buy-btn" onclick="openModal('傳送點擴充', 50)">立即購買</button>
+            </div>
+            
+            <div class="product-card feature" data-category="feature">
+                <div class="product-image placeholder">
+                    <!-- 圖片位置：放置背包擴充欄位的商品圖片 -->
+                    <img src="pictrue/bag.png" alt="🎒">
+                </div>
+                <div class="product-name">背包擴充欄位</div>
+                <div class="product-desc">增加角色背包容量</div>
+                <div class="product-price">NT$ 70</div>
+                <button class="buy-btn" onclick="openModal('背包擴充欄位', 70)">立即購買</button>
+            </div>
+            
+           <div class="product-card feature" data-category="feature">
+                <div class="product-image placeholder product-image video">
+                    <!-- 影片位置：放置粒子特效包的展示影片 -->
+                    <video autoplay loop muted playsinline>
+                        <source src="video/Video Project 1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="product-name">粒子特效包</div>
+                <div class="product-desc">走路、攻擊時顯示專屬粒子特效</div>
+                <div class="product-price">NT$ 90</div>
+                <button class="buy-btn" onclick="openModal('粒子特效包', 90)">立即購買</button>
+            </div>
+        </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 MC Server Shop | 所有交易均受保護 | 如有問題請聯繫客服</p>
+            <p>⚠️ 購買前請確認遊戲帳號正確，虛擬商品售出恕不退換</p>
+        </footer>
+    </div>
+    
+    <!-- 購買確認視窗 -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <h2>確認購買</h2>
+            <p id="modalText"></p>
+            <div class="modal-buttons">
+                <button class="confirm-btn" onclick="confirmPurchase()">確認購買</button>
+                <button class="cancel-btn" onclick="closeModal()">取消</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentProduct = '';
+        let currentPrice = 0;
+        
+        // 分類篩選
+        const tabs = document.querySelectorAll('.tab-btn');
+        const products = document.querySelectorAll('.product-card');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const category = tab.dataset.category;
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                products.forEach(product => {
+                    if (category === 'all' || product.dataset.category === category) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 開啟購買視窗
+        function openModal(productName, price) {
+            currentProduct = productName;
+            currentPrice = price;
+            
+            document.getElementById('modalText').innerHTML = `
+                您即將購買：<strong style="color: #FFD700;">${productName}</strong><br>
+                價格：<strong style="color: #7FFF00;">NT$ ${price}</strong><br><br>
+                請確認您的遊戲 ID 正確，購買後將自動發放至您的帳號。
+            `;
+            
+            document.getElementById('purchaseModal').classList.add('active');
+        }
+        
+        // 關閉視窗
+        function closeModal() {
+            document.getElementById('purchaseModal').classList.remove('active');
+        }
+        
+        // 確認購買
+        function confirmPurchase() {
+            alert(`✅ 購買成功！\n\n商品：${currentProduct}\n金額：NT$ ${currentPrice}\n\n請至遊戲內查收，感謝您的支持！`);
+            closeModal();
+        }
+        
+        // 點擊外部關閉視窗
+        document.getElementById('purchaseModal').addEventListener('click', (e) => {
+            if (e.target.id === 'purchaseModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
